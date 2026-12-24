@@ -14,6 +14,8 @@ MACOS="14.4"
 APP="$HOME/Applications/$NAME.app"
 AGENT="$HOME/Library/LaunchAgents/$ID.plist"
 BUILD="$PWD/build"
+# Apple's certificate for apps shared outside the App Store. Empty when there is none on this Mac.
+DEVELOPER_ID="$(security find-identity -v -p codesigning | sed -n 's/.*"\(Developer ID Application: .*\)"/\1/p' | head -1)"
 
 stop() {
   launchctl bootout "gui/$UID/$ID" 2>/dev/null || true
@@ -65,8 +67,12 @@ bundle() {
   <key>NSCalendarsFullAccessUsageDescription</key><string>Headstart reads your meetings so it can start Granola before each one.</string>
 </dict></plist>
 PLIST
-  # An ad hoc signature, since there is no Apple developer account. A Developer ID and notarization would remove the warning on first open.
-  codesign --force --sign - --identifier "$ID" "$app" 2>/dev/null
+  if [[ -n "$DEVELOPER_ID" ]]; then
+    codesign --force --timestamp --options runtime --entitlements Tools/headstart.entitlements --sign "$DEVELOPER_ID" --identifier "$ID" "$app"
+  else
+    # Good enough to run, but macOS warns people the first time they open a downloaded copy.
+    codesign --force --sign - --identifier "$ID" "$app" 2>/dev/null
+  fi
   codesign --verify --strict "$app"
 }
 
@@ -97,6 +103,14 @@ case "${1:-}" in
     rm -f "$BUILD/$NAME.dmg"
     uvx dmgbuild -s Tools/dmg.py -D app="$BUILD/release/$NAME.app" -D icon="$BUILD/AppIcon.icns" \
       -D background="$BUILD/background.tiff" "$NAME" "$BUILD/$NAME.dmg"
+    if [[ -n "$DEVELOPER_ID" ]]; then
+      # Apple checks the disk image, then the result is attached to it so it opens without a warning.
+      codesign --force --timestamp --sign "$DEVELOPER_ID" "$BUILD/$NAME.dmg"
+      xcrun notarytool submit "$BUILD/$NAME.dmg" --keychain-profile headstart --wait
+      xcrun stapler staple "$BUILD/$NAME.dmg"
+    else
+      echo "No Developer ID certificate found, so macOS will warn people when they first open the app."
+    fi
     echo "Made: $BUILD/$NAME.dmg"
     ;;
   *)

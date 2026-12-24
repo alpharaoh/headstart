@@ -6,7 +6,7 @@
 
 <a href="https://github.com/alpharaoh/headstart/releases/latest/download/Headstart.dmg"><img src=".github/images/download.svg" alt="Download for Mac" height="52"></a>
 
-<sub>Free and open source. macOS 14.4 or later, Apple and Intel.</sub>
+<sub>Free and open source. macOS 14.4 or later, Apple and Intel. <a href="https://headstart-website.vercel.app">See the website</a>.</sub>
 
 </div>
 
@@ -79,6 +79,8 @@ cd headstart
 | `./build.sh remove` | Removes the app and keeps your settings |
 
 `Sources/Rules.swift` makes every decision and has no side effects, so start there. `Sources/main.swift` checks the calendar and microphone every five seconds and acts on those rules.
+
+With a paid Apple developer account, `./build.sh dmg` also signs and notarizes the app, which removes the warning on first open. It needs a Developer ID Application certificate in your keychain, and your account saved once with `xcrun notarytool store-credentials headstart`.
 
 The website is plain HTML in [`website`](website). To host it on Vercel, import this repo and set **Root Directory** to `website`. There is nothing to build.
 
