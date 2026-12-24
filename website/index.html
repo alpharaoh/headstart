@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Headstart: never miss meeting notes again</title>
+  <meta name="description" content="A small Mac app that opens Granola and starts your notes just before every meeting.">
+  <meta name="theme-color" content="#07080a">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="images/icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <header class="nav glass">
+    <a class="brand" href="#top"><img src="images/icon.png" width="28" height="28" alt="">Headstart</a>
+    <nav>
+      <a href="#how">How it works</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/alpharaoh/headstart">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <canvas id="ring" aria-hidden="true"></canvas>
+      <div class="hero-text">
+        <h1>Never miss<br>notes again.</h1>
+        <p>Headstart opens Granola and starts your notes just before every meeting.</p>
+        <a class="button" href="https://github.com/alpharaoh/headstart/releases/latest/download/Headstart.dmg" data-download>Download for Mac</a>
+        <small>Free and open source. macOS 14.4 or later.</small>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <h2>You join the call. <span>The notes are already running.</span></h2>
+
+      <div class="desktop" data-scene="before">
+        <div class="menubar"><i class="menu-ring"></i><time>10:57 AM</time></div>
+        <div class="panel glass" aria-live="polite">
+          <div class="panel-head"><i class="dot"></i><div><b data-title>Ready</b><span data-detail>Notes start at 10:58 AM</span></div></div>
+          <h3>Next 24 hours</h3>
+          <div class="row selected"><i class="check"></i><b>Weekly check in</b><span>11:00 AM</span></div>
+          <div class="row skipped"><i class="skip"></i><b>Focus time with the team</b><span>Skipped</span></div>
+          <div class="row"><i class="check"></i><b>Customer call</b><span>3:30 PM</span></div>
+          <div class="panel-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><b>Skip Meeting <kbd>↵</kbd></b></div>
+        </div>
+        <div class="alert glass" aria-hidden="true">
+          <div class="panel-head"><i class="dot"></i><div><b>Granola is not recording</b><span>No notes are being taken for "Weekly check in".</span></div></div>
+          <div class="alert-actions"><span>Start notes</span><span>Not for this one</span></div>
+        </div>
+      </div>
+
+      <div class="scenes" role="group" aria-label="Moments in a meeting">
+        <button aria-pressed="true" data-go="before"><b>10:57</b> Watching your calendar</button>
+        <button aria-pressed="false" data-go="live"><b>10:58</b> Notes start by themselves</button>
+        <button aria-pressed="false" data-go="alert"><b>11:20</b> Warns you if they stop</button>
+      </div>
+    </section>
+
+    <section class="facts">
+      <p><b>Picks the right meetings.</b> All-day events, declined invites and events with no guests or call link are left alone.</p>
+      <p><b>Uses the right note.</b> If the meeting already has a note in Granola, Headstart carries on in it.</p>
+      <p><b>Keeps to itself.</b> No account and no tracking. Your calendar never leaves your Mac.</p>
+    </section>
+
+    <section class="split">
+      <div>
+        <h2>Google Calendar, <span>connected in about a minute.</span></h2>
+        <p>A small guide stays beside your Mac settings while you sign in, then carries on by itself. Headstart never sees your password.</p>
+      </div>
+      <img src="images/setup.jpg" width="1400" height="1250" loading="lazy" alt="The Connect Google Calendar step in Headstart's setup">
+    </section>
+
+    <section class="install" id="install">
+      <h2>Install</h2>
+      <ol class="glass">
+        <li><b>Download and drag.</b> Open the file and drag Headstart into Applications.</li>
+        <li><b>Open it once.</b> Your Mac will say it could not check the app. Click Done.</li>
+        <li><b>Allow it.</b> Go to System Settings, then Privacy &amp; Security, scroll down and click Open Anyway.</li>
+      </ol>
+      <p>Steps 2 and 3 are there because Headstart is a free project without a paid Apple developer account. You can read <a href="https://github.com/alpharaoh/headstart">all of its code</a> first.</p>
+      <a class="button" href="https://github.com/alpharaoh/headstart/releases/latest/download/Headstart.dmg">Download for Mac</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Headstart records automatically. Tell the people you meet with, and get their agreement where the law asks for it.</p>
+    <p>Not made by or connected to Granola. <a href="https://github.com/alpharaoh/headstart/blob/main/LICENSE">MIT licence</a></p>
+  </footer>
+</body>
+</html>
